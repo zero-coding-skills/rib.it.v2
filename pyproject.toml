@@ -1,0 +1,9 @@
+[project]
+name = "rib.it.v2"
+version = "0.3.0"
+description = "Game inspired by Jump King where you find yourself at the bottom of a lake and you need to get back to the surface."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "pygame-ce>=2.5.8",
+]
