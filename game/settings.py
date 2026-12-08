@@ -1,15 +1,21 @@
-scale = 2  # scales the size of everything (default: 2)
+"""
+    These are the game settings
+you can configure the values here
+for default game values, set to 0
+
+
+default values are:
+    scale: automatically adjusts based on resolution
+    frame rate: 60FPS
+    block_gap: 64
+    block regen time: 5s
+    block break time: 4s
+
+"""
+scale = 0  # scales the size of everything.
 fullscreen = False
-max_x, max_y = (
-    500,
-    800,
-)  # the final resolution of the game may be different due to block width
-map_x, map_y = (
-    max_x,
-    4000
-)
-frame_rate = 60
-block_gap = 64  # the height gap between platforms
-regeneration_time = 5  # the time (in seconds) it takes to regenerate breakable blocks
-break_in_sec = 4  # the time (in seconds) it takes to break a  block (it will be actually more time)
-platform_x_gap = 3  # the gap between the platforms (the gap is one platform wide) ! does not do anything right now
+res_x, res_y = (0, 0) # set the game resolution (windowed mode)
+frame_rate = 0
+block_gap = 0  # the height gap between platforms
+block_regen_time = 0  # the time (in seconds) it takes to regenerate breakable blocks
+block_break_time = 0  # the time (in seconds) it takes to break a  block (it will be actually more time)

@@ -1,6 +1,6 @@
-from game.settings import scale
+from init import def_block_height, def_block_width, scale, screen
 
 
-def generate(screen.x, screen.y, scale):
-    count.x = screen.x / scale /
-    count.y =
+def generate():
+    count_x = screen.x / scale / def_block_width
+    count_y = screen.y / scale / def_block_height
