@@ -1,6 +1,6 @@
 import random
 
-from init import file_location
+from file_location import file_location
 
 """
 A place for all the textures the game needs.

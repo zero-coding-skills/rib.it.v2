@@ -1,17 +1,39 @@
 import pygame
-from settings import fullscreen, max_x, max_y, scale
-from texture import (
+from game_assets import (
     font,
     img_block_breakable,
     img_block_moving,
     img_block_normal,
 )
+from settings import (
+    block_break_time,
+    block_gap,
+    block_regen_time,
+    frame_rate,
+    fullscreen,
+    res_x,
+    res_y,
+    scale,
+)
+
+pygame.init()
 
 """
 All the files and classes that won't be needed for quick access in the game will be initialized here.
 """
 
-settings = []
+settings = [
+    "res_x",
+    "res_y",
+    "scale",
+    "frame_rate",
+    "block_gap",
+    "block_regen_time",
+    "block_break_time"
+]
+
+if fullscreen:
+    res_x, res_y = pygame.display.get_desktop_sizes()[0]
 
 def_res_x = 854
 def_res_y = 480
@@ -19,31 +41,20 @@ def_block_width = 32
 def_block_height = 16
 def_block_gap = 64
 def_block_regen_time = 5
-def_break_time = 4
+def_block_break_time = 4
 def_frame_rate = 60
+def_scale = res_x / def_res_x
 
-for x in settings:
-    pass
-
+for value in settings:
+    if globals()[value] == 0:
+        globals()[value] = globals()["def_" + value]
 
 map_x, map_y = (
-    max_x,
+    res_x,
     4000
 )
 
-
-
-if scale == 0:
-    if fullscreen:
-        max_x, max_y = pygame.display.get_desktop_sizes()[0]
-    scale = max_x/ def_res_x
-
-file_location = "game/"
-try:
-    default_font = pygame.font.Font(font, int(100 * scale))
-except OSError:
-    file_location = ""
-    default_font = pygame.font.Font(font, int(100 * scale))
+default_font = pygame.font.Font(font, int(100 * scale))
 
 class Moving(pygame.sprite.Sprite):
 
@@ -72,8 +83,8 @@ class Breakable(pygame.sprite.Sprite):
 class Screen(pygame.sprite.Sprite):
 
     def __init__(self):
-        self.x = max_x
-        self.y = max_y
+        self.x = res_x
+        self.y = res_y
         self.fullscreen = fullscreen
 
 class Map(pygame.sprite.Sprite):
@@ -83,6 +94,5 @@ class Map(pygame.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.x = x
         self.rect.y = y
-
 
 screen = Screen()

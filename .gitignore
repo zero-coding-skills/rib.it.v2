@@ -1,3 +1,4 @@
 .idea/
 /game/assets/level.demo
 /game/__pycache__
+/game/testing.py

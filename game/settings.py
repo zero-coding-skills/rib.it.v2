@@ -6,6 +6,7 @@ for default game values, set to 0
 
 default values are:
     scale: automatically adjusts based on resolution
+    resolution: 854 x 480 pixels
     frame rate: 60FPS
     block_gap: 64
     block regen time: 5s
