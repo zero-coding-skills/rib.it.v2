@@ -18,8 +18,15 @@ from settings import (
 
 pygame.init()
 
+stfu = { # this is just for zed to stop giving me useless warnings of not using variables that are actually in use
+    block_break_time,
+    block_regen_time,
+    block_gap,
+    frame_rate,
+}
+
 """
-All the files and classes that won't be needed for quick access in the game will be initialized here.
+All the files and classes that won't be needed for quick access (or not at all) in the game will be initialized here.
 """
 
 settings = [
@@ -47,7 +54,11 @@ def_scale = res_x / def_res_x
 
 for value in settings:
     if globals()[value] == 0:
+        if globals()[value] == "res_x":
+            def_scale = 1
         globals()[value] = globals()["def_" + value]
+
+
 
 map_x, map_y = (
     res_x,
@@ -63,22 +74,26 @@ class Moving(pygame.sprite.Sprite):
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect()
         self.speed = self.speed
-        self.x = self.x
-        self.y = self.y
+        self.rect.x = x
+        self.rect.y = y
 
 class Normal(pygame.sprite.Sprite):
 
-    def __init__(self):
+    def __init__(self, x, y):
         self.image = pygame.image.load(img_block_normal)
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect()
+        self.rect.x = x
+        self.rect.y = y
 
 class Breakable(pygame.sprite.Sprite):
 
-    def __init__(self):
+    def __init__(self, x ,y):
         self.image = pygame.image.load(img_block_breakable) #zmenit potom, protoze obrazkem je spritesheet
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect()
+        self.rect.x = x
+        self.rect.y = y
 
 class Screen(pygame.sprite.Sprite):
 
