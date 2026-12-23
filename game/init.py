@@ -39,9 +39,6 @@ settings = [
     "block_break_time"
 ]
 
-if fullscreen:
-    res_x, res_y = pygame.display.get_desktop_sizes()[0]
-
 def_res_x = 854
 def_res_y = 480
 def_block_width = 32
@@ -54,11 +51,17 @@ def_scale = res_x / def_res_x
 
 for value in settings:
     if globals()[value] == 0:
-        if globals()[value] == "res_x":
+        if value == "res_x":
             def_scale = 1
         globals()[value] = globals()["def_" + value]
 
+if fullscreen:
+    res_x, res_y = pygame.display.get_desktop_sizes()[0]
+    screen = pygame.display.set_mode((res_x, res_y), pygame.FULLSCREEN)
+else:
+    screen = pygame.display.set_mode((res_x, res_y))
 
+clock = pygame.time.Clock()
 
 map_x, map_y = (
     res_x,
@@ -74,8 +77,10 @@ class Moving(pygame.sprite.Sprite):
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect()
         self.speed = self.speed
-        self.rect.x = x
-        self.rect.y = y
+        self.x = self.x
+        self.y = self.y
+        self.rect.x = self.x
+        self.rect.y = self.y
 
 class Normal(pygame.sprite.Sprite):
 
@@ -83,8 +88,10 @@ class Normal(pygame.sprite.Sprite):
         self.image = pygame.image.load(img_block_normal)
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect()
-        self.rect.x = x
-        self.rect.y = y
+        self.x = self.x
+        self.y = self.y
+        self.rect.x = self.x
+        self.rect.y = self.y
 
 class Breakable(pygame.sprite.Sprite):
 
@@ -92,15 +99,10 @@ class Breakable(pygame.sprite.Sprite):
         self.image = pygame.image.load(img_block_breakable) #zmenit potom, protoze obrazkem je spritesheet
         self.image = pygame.transform.scale_by(self.image, scale)
         self.rect = self.image.get_rect()
-        self.rect.x = x
-        self.rect.y = y
-
-class Screen(pygame.sprite.Sprite):
-
-    def __init__(self):
-        self.x = res_x
-        self.y = res_y
-        self.fullscreen = fullscreen
+        self.x = self.x
+        self.y = self.y
+        self.rect.x = self.x
+        self.rect.y = self.y
 
 class Map(pygame.sprite.Sprite):
     def __init__(self, img, x, y):
@@ -109,5 +111,3 @@ class Map(pygame.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect.x = x
         self.rect.y = y
-
-screen = Screen()

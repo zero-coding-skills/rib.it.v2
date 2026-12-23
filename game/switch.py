@@ -1,9 +1,12 @@
 run = True
 
-def switch():
+def switch(value):
     global run
     """
         Kinda useless.
+        Don't know why I even created a separate file for this.
         Just kills the program.
     """
-    run = False
+    if value == "off":
+        run = False
+    return run

@@ -5,16 +5,16 @@ from init import (
     Breakable,
     Moving,
     Normal,
+    block_gap,
     def_block_height,
     def_block_width,
     map_y,
+    res_x,
+    res_y,
     scale,
-    screen,
 )
 
-from game.settings import block_gap
-
-count_x = screen.x / scale / def_block_width
+count_x = res_x / scale / def_block_width
 count_y = map_y / def_block_height
 last_pos = random.randint(0, int(count_x))
 blocks = pygame.sprite.Group()
@@ -23,7 +23,7 @@ def generate():
     global last_pos
 
     line = 0
-    y = (-map_y + screen.y) + line * (def_block_height + block_gap) * scale
+    y = (-map_y + res_y) + line * (def_block_height + block_gap) * scale
 
     while y < count_y:
         x = random.randint(0, int(count_x))

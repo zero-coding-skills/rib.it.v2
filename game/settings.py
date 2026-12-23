@@ -1,7 +1,7 @@
 """
-    These are the game settings
-you can configure the values here
-for default game values, set to 0
+    These are the game settings.
+    You can configure the values here.
+    For default game values, set to 0.
 
 
 default values are:
