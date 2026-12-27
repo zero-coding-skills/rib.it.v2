@@ -20,3 +20,4 @@ frame_rate = 0
 block_gap = 0  # the height gap between platforms
 block_regen_time = 0  # the time (in seconds) it takes to regenerate breakable blocks
 block_break_time = 0  # the time (in seconds) it takes to break a  block (it will be actually more time)
+gravity = 0
